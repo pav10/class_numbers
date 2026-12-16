@@ -15,6 +15,45 @@ discriminant D·f² has quadratic resolvent k and conductor f. Write
 * Rspl_q(D,c): the same rank, but counting only fields in which q splits completely
   (type 111). This is only defined when q splits in k.
 
+## 0. Literature check (16 December 2026): everything found here is already known
+
+* **(★) and its explicit forms (§3).** These follow from Cohen–Thorne, *Dirichlet series
+  associated to cubic fields with given quadratic resolvent*, arXiv:1301.3563, Theorem 2.5. They
+  prove c_D Φ_D(s) = ½M₁(s)∏(1+2/p^s) + Σ_{E ∈ L_{D*} ∪ L_{−27D}} M_{2,E}(s)∏(1+ω_E(p)/p^s),
+  where ω_E(p) = 2 if p is totally split in E and −1 if p is inert. Their proof builds on
+  Cohen–Morra (arXiv:1003.1869) and uses Ohno–Nakagawa. Take q ≠ 3 with (−3D/q) = 1 and read
+  off the coefficient of q^{−s}: c_D N(Dq²) = 1 + 3·#{E : q totally split in E} − #L₃(D).
+  For D = −n with 3 ∤ n, together with Nakagawa, this is exactly
+  N(−n) + N(−nq²) = 3[N₁₁₁(3n) + N₁₁₁(27n)] + 1. The other conductor pairs come from the
+  coefficients of (3^a q)^{−s}.
+* **The proof route (§3a).** Cohen–Rubinstein-Salzedo–Thorne, arXiv:1405.1075, Remark 1.6,
+  credit F. Calegari with the observation that their results also follow from Poitou–Tate
+  together with the Greenberg–Wiles formula ([DDT, Thm 2.18]).
+* **ℓ = 5, 7 (§3b).**
+  * The first relation, r_k(1) = e_ψ(P^∞) − [D > 0], is Cohen–Rubinstein-Salzedo–Thorne,
+    arXiv:1405.1075, Theorems 1.2 and 1.3, for every odd prime ℓ. There it is a count of
+    D_ℓ-fields of discriminant D^{(ℓ−1)/2} against F_ℓ-fields (with a Galois condition) of
+    discriminants ℓ^{ℓ−2}|D|^{(ℓ−1)/2} and ℓ^ℓ|D|^{(ℓ−1)/2}. For ℓ = 3 it is Nakagawa.
+    Their Cor. 1.4 is the condition-free version for ℓ = 5.
+  * Both relations, the second included (r_k(ℓ²) = e_ψ(1) + [D < 0]), are special cases of
+    Cohen–Thorne, *On D_ℓ-extensions of odd prime degree ℓ*, arXiv:1609.09153, Cor. 8.9
+    (= [CRST, Cor. 3.5]). There |G_b| = ℓ^{r(b)} with
+    r(b) = 1 − r₂(D) − z(b) + rk_ℓ Cl_{b*∩K}(K), for the mirror-side conductors
+    b = 1, ℓ, ℓ^{ℓ/(ℓ−1)} paired with b*∩K = ℓ², ℓ, 1.
+  * The q-twists for general ℓ are the Euler factors of their Theorem 7.3: ω_χ(p) = ℓ − 1 or
+    −1, according to splitting in the F_ℓ-fields.
+* **Further generalizations.** O'Dorney, arXiv:2111.09784, proves Ohno–Nakagawa-type
+  reflection theorems for rings, over number fields, and with local conditions, via adelic
+  Fourier analysis. arXiv:2204.10924 does the same for quartic rings.
+* **Prime discriminants.** I found no proof that infinitely many primes p satisfy
+  3 | h(Q(√±p)), equivalently that infinitely many cubic fields have discriminant ±p. The
+  complementary result, infinitely many p with 3 ∤ h(Q(√p)), is Belabas–Fouvry (Duke Math. J.
+  98 (1999), 217–268). This search was not exhaustive.
+
+So §§2–3b are numerical rediscoveries (useful as a check). What may still be worth pursuing is
+§4: converting these identities into an existence result for prime discriminants, which needs
+analytic input.
+
 ## 1. Sanity checks (all pass)
 
 * **Nakagawa Thm 0.4.** Checked for all 112,583 imaginary quadratic fields with 81n ≤ 3·10⁷.
@@ -83,7 +122,7 @@ fields in which q splits completely:
 
 Compare Nakagawa: N(3n) + N(27n) = N(−n) and N(−n) + N(−81n) = 3N(3n) + 1.
 
-**Novelty: probably none.** (★) looks like an instance of Gras' T–S reflection theorem
+**Novelty: none** (see §0). (★) looks like an instance of Gras' T–S reflection theorem
 (Leopoldt–Kuroda Spiegelung with ramification set T and splitting set S swapped). It is also
 plausibly covered by Cohen–Morra ("Counting cubic extensions with given quadratic resolvent")
 and by O'Dorney's local-condition generalisations of Ohno–Nakagawa. This needs a literature
