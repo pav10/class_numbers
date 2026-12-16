@@ -163,6 +163,44 @@ Compare N(−n) = N(3n) + N(27n) and N(−n) + N(−81n) = 3N(3n) + 1. As a chec
 So 5 | h(D) is equivalent to the existence of an F₂₀-quintic field with resolvent F_D and
 bounded conductor at 5. The prime-discriminant obstruction of §4 carries over unchanged.
 
+**ℓ = 7.** Here ψ = ω·χ_D has order 6. The field F_D is the cyclic sextic compositum of the
+cyclic cubic field of conductor 7 with Q(√(−7D)). Let P be the radical of 7 in F_D: a single
+prime with e = 6 when 7 ∤ D, and a product of primes when 7 | D. Define e_ψ(P^j) as before,
+with Frob_p acting by p·χ_D(p) mod 7. I computed everything in PARI (bnfinit, so GRH is
+assumed) for all fundamental D with |D| ≤ 2000, 1,217 fields (`ell/refl7.gp`,
+`ell/analyze7.py`). The linear-relation search returns exactly the ℓ = 5 pattern. For 7 ∤ D:
+
+| | r_k(1) | r_k(49) |
+|---|---|---|
+| D < 0 | = e_ψ(P^∞) | = e_ψ(1) + 1 |
+| D > 0 | = e_ψ(P^∞) − 1 | = e_ψ(1) |
+
+Here P^∞ means P⁹ when 7 is inert in k and P⁷ when 7 splits. For 7 | D:
+r_k(7) = r_k(49) = e_ψ(P²) + [D < 0]; if moreover D < 0, then r_k(1) = e_ψ(P⁹).
+
+The search found no relation between r_k and the ψ³-part, which is the 7-part of
+Cl(Q(√−7D)). This matches the absence of coupling between quadratic fields above.
+
+On a fresh range, 2000 < |D| ≤ 2800, all of these held (with e_ψ(1) = e_ψ(P)): **485 tests,
+0 failures** (`ell/check7.gp`). As a check, `nflist("D7", |D|^3)` returns (7^{r_7(D)} − 1)/6
+septic D₇ fields for the D tested. So in field-count language, for D < 0 and 7 ∤ D:
+
+  N_{D7}(k, ≤1) = N_{F42}(F_D, ≤P^∞),  N_{D7}(k, ≤49) = 7·N_{F42}(F_D, ≤1) + 1,
+
+where F₄₂ is the Frobenius group of order 42 and the right-hand sides count F₄₂-septic fields
+with sextic resolvent F_D.
+
+**Uniform conjecture (ℓ = 3, 5, 7).** Let ψ = ω·χ_D, let F_D be the cyclic field of degree
+ℓ − 1 cut out by ψ, and assume ℓ ∤ D. Then:
+* the ℓ-rank of Cl(Q(√D)) equals the ψ-rank of the stable ray class group of F_D at ℓ,
+  minus [D > 0];
+* the ψ-rank of Cl(F_D) equals the minus-part ℓ-rank of Cl_{ℓ²}(Q(√D)), minus [D < 0].
+
+For ℓ = 3, F_D = Q(√−3D) and this is Nakagawa's Theorem 0.5. Structurally it should be
+Gras' reflection theorem (equivalently Greenberg–Wiles) for M = F_ℓ(χ_D), with "unramified"
+on one side dual to "ℓ-adically stable" on the other. The ∞ term gives the shift by
+[D > 0]. As with (★), the only unchecked ingredient is the local duality at ℓ.
+
 ## 4. What this means for cubic fields of prime discriminant
 
 Take p ≡ 3 (mod 4) with p > 3, let r = rk₃ Cl(Q(√−p)), and let s = rk₃ Cl(Q(√3p)), so
