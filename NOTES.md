@@ -89,6 +89,80 @@ plausibly covered by Cohen–Morra ("Counting cubic extensions with given quadra
 and by O'Dorney's local-condition generalisations of Ohno–Nakagawa. This needs a literature
 check before it is used.
 
+### 3a. Proof of (★) (sketch, one local input not yet checked)
+
+Put M = F₃(χ_D) and M* = Hom(M, μ₃) = F₃(χ_{D′}) as G_ℚ-modules. Restriction to G_k gives an
+isomorphism H¹(ℚ, M) ≅ Hom(G_k, F₃)^{χ_D}. Its nonzero elements, taken up to sign, correspond
+exactly to the cubic fields with resolvent k. Local conditions then translate as follows:
+* conductor | c at 3 is a subspace L₃(c) ⊂ H¹(ℚ₃, M);
+* unramified at q is H¹_ur;
+* ramification allowed at q is all of H¹(ℚ_q, M);
+* q splits completely is 0.
+
+Greenberg–Wiles (Poitou–Tate) says:
+
+  dim Sel_𝓛(M) − dim Sel_{𝓛^⊥}(M*) = Σ_v (dim 𝓛_v − dim H⁰(ℚ_v, M)),
+
+where H⁰(ℚ, M) = H⁰(ℚ, M*) = 0 because D ≠ −3. Compare the two Selmer structures that differ
+only at q. The left side is (unramified on both sides) versus (all of H¹ on the M side, 0 on
+the M* side). The difference of the right-hand sides is
+dim H¹(ℚ_q, M) − dim H⁰(ℚ_q, M) = dim H²(ℚ_q, M) = dim H⁰(ℚ_q, M*), by the local Euler
+characteristic for q ≠ 3 and local duality. This is 1 exactly when χ_{D′} is trivial at q,
+that is, when q splits in k′. That is (★).
+
+**Gap.** The argument needs L₃(c)^⊥ = L₃′(c*). In words: inside H¹(ℚ₃, M*), the exact
+annihilator of the conductor-c classes must be the conductor-c* classes. This is a purely local
+statement. It is implicit in Nakagawa Thm 0.5 and Kishi Thm 7.1, and is the 3-adic content of
+Gras' T–S reflection theorem, but I have not checked it independently. Granted that fact, the
+same formula with the ∞ term (−1 if D > 0) and the 3-adic terms also reproduces Nakagawa's
+defects δ.
+
+## 3b. Other primes ℓ: ℓ-divisibility of quadratic class numbers
+
+The goal here is relations for ℓ | h(Q(√D)) with ℓ ≥ 5 (scripts in `ell/`).
+
+**No quadratic partner.** I tabulated ℓ-ranks for ℓ = 5, 7 over fundamental D with
+|D| ≤ 30000, against the partners Q(√tD) for t ∈ {−1, ℓ, −ℓ}
+(`ell/quad_pairs.gp`, `ell/quad_pairs.out`). The frequency of ℓ | h(tD) is the same whether
+or not ℓ | h(D); for example, for ℓ = 5, t = −5, D < 0 it is 0.023 vs 0.026. So there is
+no Scholz-type coupling between quadratic fields. The reason: the reflection sends χ_D to
+ψ = ω·χ_D, where ω is the mod-ℓ cyclotomic character. For ℓ ≥ 5 this ψ has order ℓ − 1,
+so the mirror of Q(√D) is the cyclic field F_D of degree ℓ − 1 cut out by ψ. F_D contains
+Q(√ℓ*).
+
+**ℓ = 5: an analogue of Nakagawa.** Take F_D = Q(√(βD)) with β = −(5 + 2√5), a cyclic quartic
+field containing Q(√5). Let P be the prime of F_D above 5. Define:
+* e_ψ(P^j): the F₅-dimension of the ψ-eigenspace of Cl_{P^j}(F_D)/5, where Frob_p acts by
+  p·χ_D(p) mod 5;
+* r_k(5^a): the 5-rank of the minus part of Cl_{5^a}(k).
+
+I computed these exactly in PARI for all fundamental D with |D| ≤ 2500 (1,522 fields), and
+ran a linear-relation search (`ell/refl5.gp`, `ell/analyze5.py`). For 5 ∤ D it gives:
+
+| | r_k(1) | r_k(25) |
+|---|---|---|
+| D < 0 | = e_ψ(P^∞) | = e_ψ(1) + 1 |
+| D > 0 | = e_ψ(P^∞) − 1 | = e_ψ(1) |
+
+Here P^∞ means P⁸ when 5 is inert in k and P⁵ when 5 splits. These are the ranks of the
+stable ray class group. For 5 | D (imaginary): r_k(1) = e_ψ(P⁸) and r_k(5) = e_ψ(P³) + 1.
+
+On a fresh range, 2500 < |D| ≤ 3700, all of these held: **729 tests, 0 failures**
+(`ell/check5.gp`).
+
+The same shape as Nakagawa holds in field-count language. Write N_{D5}(k, ≤m) = (5^{r_k(m)} − 1)/4
+for the number of D₅-quintic fields with resolvent k and conductor dividing m. Write N_{F20}
+similarly for the F₂₀-quintic fields (Frobenius group of order 20) with cyclic quartic
+resolvent F_D; the ψ-part of a C₅-extension of F_D has Galois closure F₂₀. Then, for D < 0
+and 5 ∤ D:
+
+  N_{D5}(k, ≤1) = N_{F20}(F_D, ≤P^∞),  N_{D5}(k, ≤25) = 5·N_{F20}(F_D, ≤1) + 1.
+
+Compare N(−n) = N(3n) + N(27n) and N(−n) + N(−81n) = 3N(3n) + 1. As a check,
+`nflist("D5", D^2)` returns exactly (5^{r_5(D)} − 1)/4 fields for the D tested.
+So 5 | h(D) is equivalent to the existence of an F₂₀-quintic field with resolvent F_D and
+bounded conductor at 5. The prime-discriminant obstruction of §4 carries over unchanged.
+
 ## 4. What this means for cubic fields of prime discriminant
 
 Take p ≡ 3 (mod 4) with p > 3, let r = rk₃ Cl(Q(√−p)), and let s = rk₃ Cl(Q(√3p)), so
